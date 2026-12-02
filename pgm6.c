@@ -1,110 +1,53 @@
 #include <stdio.h>
-
-int main()
-{
-    int a[100], n, i, pos, value, choice, found;
-
-    printf("Enter the number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter array elements:\n");
-    for(i = 0; i < n; i++)
-    {
-        scanf("%d", &a[i]);
+#include <stdlib.h>
+#define MAX 5
+int stack[MAX], top = -1;
+void push() {
+    int x;
+    if (top == MAX - 1)
+        printf("Stack Overflow\n");
+    else {
+        printf("Enter value: ");
+        scanf("%d", &x);
+        stack[++top] = x;
     }
+}
+void pop() {
+    if (top == -1)
+        printf("Stack Underflow\n");
+    else
+        printf("Popped: %d\n", stack[top--]);
+}
+void peek() {
+    if (top == -1)
+        printf("Stack is empty\n");
+    else
+        printf("Top element: %d\n", stack[top]);
+}
+void display() {
+    if (top == -1)
+        printf("Stack is empty\n");
+    else {
+        for (int i = top; i >= 0; i--)
+            printf("%d\n", stack[i]);
+    }
+}
+int main() {
+    int ch;
+    while (1) {
+        printf("\n1.Push  2.Pop  3.Peek  4.Display  5.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &ch);
 
-    do
-    {
-        printf("\n--- ARRAY OPERATIONS ---\n");
-        printf("1. Display\n");
-        printf("2. Insertion\n");
-        printf("3. Deletion\n");
-        printf("4. Searching\n");
-        printf("5. Traversal\n");
-        printf("6. Exit\n");
-
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
-
-        switch(choice)
-        {
-            case 1:
-                printf("Array elements are:\n");
-                for(i = 0; i < n; i++)
-                    printf("%d ", a[i]);
-                break;
-
-            case 2:
-                printf("Enter position and value: ");
-                scanf("%d%d", &pos, &value);
-
-                if(pos < 1 || pos > n + 1 || n >= 100)
-                    printf("Invalid position or array is full!");
-                else
-                {
-                    for(i = n; i >= pos; i--)
-                        a[i] = a[i - 1];
-
-                    a[pos - 1] = value;
-                    n++;
-
-                    printf("Element inserted successfully.");
-                }
-                break;
-
-            case 3:
-                printf("Enter position to delete: ");
-                scanf("%d", &pos);
-
-                if(pos < 1 || pos > n)
-                    printf("Invalid position!");
-                else
-                {
-                    for(i = pos - 1; i < n - 1; i++)
-                        a[i] = a[i + 1];
-
-                    n--;
-
-                    printf("Element deleted successfully.");
-                }
-                break;
-
-            case 4:
-                printf("Enter element to search: ");
-                scanf("%d", &value);
-
-                found = 0;
-
-                for(i = 0; i < n; i++)
-                {
-                    if(a[i] == value)
-                    {
-                        printf("Element found at position %d", i + 1);
-                        found = 1;
-                        break;
-                    }
-                }
-
-                if(found == 0)
-                    printf("Element not found.");
-                break;
-
-            case 5:
-                printf("Array traversal:\n");
-                for(i = 0; i < n; i++)
-                    printf("%d ", a[i]);
-                break;
-
-            case 6:
-                printf("Exiting program...");
-                break;
-
-            default:
-                printf("Invalid choice!");
+        switch (ch) {
+            case 1: push(); break;
+            case 2: pop(); break;
+            case 3: peek(); break;
+            case 4: display(); break;
+            case 5: exit(0);
+            default: printf("Invalid choice\n");
         }
-
-    } while(choice != 6);
-
+    }
     return 0;
 }
 
